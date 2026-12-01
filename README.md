@@ -26,9 +26,9 @@ Astro genera el sitio en `dist/`. La página no necesita JavaScript en el navega
 
 ## Publicar en Cloudflare Workers
 
-El workflow `.github/workflows/deploy.yml` compila el sitio en cada push a `main` y lo despliega como Worker de solo contenido estático (`oesiledivad-web`), según `wrangler.jsonc`. En los pull requests solo compila. También se puede lanzar a mano desde la pestaña **Actions**.
+El workflow `.github/workflows/deploy.yml` compila el sitio en cada push a `main` y lo despliega en el Worker `oesiledivad-web`, según `wrangler.jsonc`. El Worker sirve los archivos estáticos y redirige `www.oesiledivad.com` a `oesiledivad.com` con un 301. En los pull requests solo compila. También se puede lanzar a mano desde la pestaña **Actions**.
 
-El primer despliegue conecta `oesiledivad.com` al Worker como dominio personalizado y crea el registro DNS. Si ya existe un registro para ese nombre, Cloudflare rechaza el despliegue: hay que revisarlo y borrarlo desde el panel antes de reintentar.
+El despliegue conecta `oesiledivad.com` y `www.oesiledivad.com` al Worker como dominios personalizados y crea el registro DNS. Si ya existe un registro para alguno de esos nombres, Cloudflare rechaza el despliegue: hay que revisarlo y borrarlo desde el panel antes de reintentar.
 
 Secretos necesarios en **Settings > Secrets and variables > Actions** del repositorio:
 
@@ -54,7 +54,8 @@ Documentación oficial: [Workers Static Assets](https://developers.cloudflare.co
 - `src/styles/global.css`: colores, tipografía y diseño adaptable.
 - `public/robots.txt` y `public/sitemap.xml`: información para buscadores.
 - `astro.config.mjs`: dominio y salida estática.
-- `wrangler.jsonc`: nombre del Worker, carpeta publicada y dominio.
+- `wrangler.jsonc`: nombre del Worker, carpeta publicada y dominios.
+- `worker/index.js`: redirección de `www` al dominio principal.
 
 El progreso académico es texto manual: actualizarlo conforme avance la carrera.
 
