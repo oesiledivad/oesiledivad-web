@@ -1,71 +1,33 @@
 ---
-import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
 import SocialIcon from './SocialIcon.astro';
 interface Props { lang: 'es' | 'en' }
 const { lang } = Astro.props;
 const en = lang === 'en';
-const home = en ? '/en/' : '/';
 const description = en
   ? 'Systems Engineering at Universidad Nacional de Costa Rica.'
   : 'Ingeniería en Sistemas en la Universidad Nacional de Costa Rica.';
-const canonical = new URL(home, Astro.site);
 ---
 
-<!doctype html>
-<html lang={lang}>
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#142d50">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <meta name="description" content={`Eliseo Zuñiga Obando. ${description}`}>
-    <link rel="canonical" href={canonical}>
-    <link rel="alternate" hreflang="es" href={new URL('/', Astro.site)}>
-    <link rel="alternate" hreflang="en" href={new URL('/en/', Astro.site)}>
-    <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)}>
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content={en ? 'en_US' : 'es_CR'}>
-    <meta property="og:title" content="Eliseo Zuñiga Obando">
-    <meta property="og:description" content={description}>
-    <meta property="og:url" content={canonical}>
-    <title>Eliseo Zuñiga Obando</title>
-  </head>
-  <body>
-    <div class="page">
-      <header class="masthead">
-        <a class="identity" href={home} aria-label={en ? 'oesiledivad, home' : 'oesiledivad, inicio'}>oesiledivad</a>
-        <nav class="languages" aria-label={en ? 'Language' : 'Idioma'}>
-          <a href="/" lang="es" hreflang="es" aria-current={!en ? 'page' : undefined}>Español</a>
-          <a href="/en/" lang="en" hreflang="en" aria-current={en ? 'page' : undefined}>English</a>
-        </nav>
-      </header>
+<BaseLayout lang={lang} title="Eliseo Zuñiga Obando" description={description}>
+  <section class="intro" aria-labelledby="nombre">
+    <h1 id="nombre">Eliseo Zuñiga <span>Obando</span></h1>
+    <p class="description">{description}</p>
+    <p class="progress">{en ? 'Second year' : 'Segundo año'}</p>
+  </section>
 
-      <main id="contenido">
-        <section class="intro" aria-labelledby="nombre">
-          <h1 id="nombre">Eliseo Zuñiga <span>Obando</span></h1>
-          <p class="description">{description}</p>
-          <p class="progress">{en ? 'Second year' : 'Segundo año'}</p>
-        </section>
-
-        <section class="elsewhere" aria-labelledby="enlaces">
-          <h2 id="enlaces">{en ? 'Find me here' : 'Por acá también estoy'}</h2>
-          <nav aria-label={en ? 'My profiles' : 'Mis perfiles'}>
-            <a class="profile" rel="me" href="https://github.com/oesiledivad">
-              <span class="platform"><SocialIcon name="github" />GitHub</span>
-            </a>
-            <a class="profile" rel="me" href="https://www.linkedin.com/in/oesiledivad">
-              <span class="platform"><SocialIcon name="linkedin" />LinkedIn</span>
-            </a>
-            <a class="profile" rel="me" href="https://www.youtube.com/@oesiledivad">
-              <span class="platform"><SocialIcon name="youtube" />YouTube</span>
-            </a>
-          </nav>
-        </section>
-      </main>
-
-      <footer>
-        <span>oesiledivad.com</span>
-      </footer>
-    </div>
-  </body>
-</html>
+  <section class="elsewhere" aria-labelledby="enlaces">
+    <h2 id="enlaces">{en ? 'Find me here' : 'Por acá también estoy'}</h2>
+    <nav aria-label={en ? 'My profiles' : 'Mis perfiles'}>
+      <a class="profile" rel="me" href="https://github.com/oesiledivad">
+        <span class="platform"><SocialIcon name="github" />GitHub</span>
+      </a>
+      <a class="profile" rel="me" href="https://www.linkedin.com/in/oesiledivad">
+        <span class="platform"><SocialIcon name="linkedin" />LinkedIn</span>
+      </a>
+      <a class="profile" rel="me" href="https://www.youtube.com/@oesiledivad">
+        <span class="platform"><SocialIcon name="youtube" />YouTube</span>
+      </a>
+    </nav>
+  </section>
+</BaseLayout>

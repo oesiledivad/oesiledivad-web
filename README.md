@@ -48,14 +48,16 @@ Documentación oficial: [Workers Static Assets](https://developers.cloudflare.co
 
 ## Editar
 
-- `src/components/ProfilePage.astro`: contenido en español e inglés, enlaces y metadatos.
+- `src/layouts/BaseLayout.astro`: estructura común (metadatos, encabezado, selector de idioma y pie).
+- `src/components/ProfilePage.astro`: contenido de la portada en español e inglés y enlaces a perfiles.
+- `src/components/NotFoundPage.astro`: página 404 en ambos idiomas (`src/pages/404.astro` y `src/pages/en/404.astro`).
 - `src/components/SocialIcon.astro`: iconos SVG de los perfiles.
 - `src/pages/index.astro` y `src/pages/en/index.astro`: rutas en español e inglés.
 - `src/styles/global.css`: colores, tipografía y diseño adaptable.
 - `public/robots.txt` y `public/sitemap.xml`: información para buscadores.
 - `astro.config.mjs`: dominio y salida estática.
 - `wrangler.jsonc`: nombre del Worker, carpeta publicada y dominios.
-- `worker/index.js`: redirección de `www` al dominio principal.
+- `worker/index.js`: redirección de `www` al dominio principal y página 404 según el idioma de la ruta.
 
 El progreso académico es texto manual: actualizarlo conforme avance la carrera.
 

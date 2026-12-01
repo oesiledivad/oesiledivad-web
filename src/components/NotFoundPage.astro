@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+interface Props { lang: 'es' | 'en' }
+const en = Astro.props.lang === 'en';
+const title = en ? 'Page not found' : 'Página no encontrada';
+---
+
+<BaseLayout lang={Astro.props.lang} title={`${title} · oesiledivad`}>
+  <section class="intro not-found" aria-labelledby="titulo">
+    <p class="progress">404</p>
+    <h1 id="titulo">{en ? 'This page doesn’t exist' : 'Esta página no existe'}</h1>
+    <p class="description">
+      {en
+        ? 'The address may have a typo, or the page was moved.'
+        : 'Puede que la dirección tenga un error o que la página se haya movido.'}
+    </p>
+    <a class="back" href={en ? '/en/' : '/'}>{en ? 'Go to the home page' : 'Ir al inicio'}</a>
+  </section>
+</BaseLayout>
